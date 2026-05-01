@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Green Story — A Future Together</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-deep: #1a3d2b;
+    --green-dark: #2d5a3d;
+    --green-mid: #3d7a52;
+    --green-light: #5fa870;
+    --green-pale: #a8d5b5;
+    --green-mist: #d4edd9;
+    --green-whisper: #edf7ef;
+    --leaf-gold: #8faa3a;
+    --earth: #6b4226;
+    --cream: #faf8f2;
+    --text-dark: #1c2b1f;
+    --text-mid: #3a5244;
+    --text-light: #6a8c76;
+    --white: #ffffff;
+    --shadow-sm: 0 2px 8px rgba(26,61,43,0.10);
+    --shadow-md: 0 6px 24px rgba(26,61,43,0.14);
+    --shadow-lg: 0 16px 48px rgba(26,61,43,0.18);
+    --radius: 16px;
+    --radius-sm: 8px;
+    --radius-pill: 999px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Lato', sans-serif; background: var(--cream); color: var(--text-dark); overflow-x: hidden; }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--green-mist); }
+  ::-webkit-scrollbar-thumb { background: var(--green-mid); border-radius: 3px; }
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    background: rgba(26,61,43,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 0 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+  .logo-icon { width: 48px; height: 48px; position: relative; flex-shrink: 0; }
+  .logo-icon svg { width: 100%; height: 100%; }
+  .nav-brand { color: var(--white); }
+  .nav-brand .title { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; letter-spacing: 0.02em; line-height: 1.1; }
+  .nav-brand .sub { font-family: 'Dancing Script', cursive; font-size: 0.75rem; color: var(--green-pale); letter-spacing: 0.05em; }
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+  .nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 0.88rem; font-weight: 400; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--green-pale); }
+  .nav-cta {
+    background: var(--green-light); color: var(--white); border: none;
+    padding: 0.55rem 1.4rem; border-radius: var(--radius-pill);
+    font-size: 0.85rem; font-weight: 700; cursor: pointer;
+    text-decoration: none; letter-spacing: 0.04em;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--leaf-gold); transform: translateY(-1px); }
+  .hero {
+    min-height: 100vh; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; overflow: hidden;
+    background: linear-gradient(160deg, var(--green-deep) 0%, #234d36 40%, #1e4530 70%, #162e21 100%);
+  }
+  .hero-leaves { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .leaf-bg { position: absolute; opacity: 0.06; animation: floatLeaf 18s ease-in-out infinite; }
+  .leaf-bg:nth-child(1) { top: 5%; left: 8%; width: 200px; animation-delay: 0s; }
+  .leaf-bg:nth-child(2) { top: 20%; right: 6%; width: 160px; animation-delay: 3s; transform: rotate(40deg); }
+  .leaf-bg:nth-child(3) { bottom: 15%; left: 12%; width: 240px; animation-delay: 6s; transform: rotate(-20deg); }
+  .leaf-bg:nth-child(4) { bottom: 25%; right: 10%; width: 180px; animation-delay: 9s; transform: rotate(60deg); }
+  @keyframes floatLeaf { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-20px) rotate(calc(var(--r, 0deg) + 5deg)); } }
+  .hero-content { position: relative; z-index: 2; max-width: 800px; padding: 2rem; padding-top: 100px; }
+  .hero-badge {
+    display: inline-block; background: rgba(95,168,112,0.2);
+    border: 1px solid rgba(95,168,112,0.4); color: var(--green-pale); border-radius: var(--radius-pill);
+    padding: 0.4rem 1.2rem; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(2.6rem, 6vw, 4.2rem); font-weight: 700; color: var(--white); line-height: 1.15; margin-bottom: 0.5rem; animation: fadeUp 0.8s 0.15s ease both; }
+  .hero-title .italic { font-style: italic; color: var(--green-pale); }
+  .hero-subtitle { font-family: 'Dancing Script', cursive; font-size: clamp(1.2rem, 2.5vw, 1.7rem); color: var(--leaf-gold); margin-bottom: 1.8rem; animation: fadeUp 0.8s 0.25s ease both; }
+  .hero-desc { font-size: 1.05rem; color: rgba(255,255,255,0.72); line-height: 1.8; max-width: 580px; margin: 0 auto 2.5rem; animation: fadeUp 0.8s 0.35s ease both; }
+  .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; animation: fadeUp 0.8s 0.45s ease both; }
+  .btn-primary { background: var(--green-light); color: var(--white); border: none; padding: 0.9rem 2.2rem; border-radius: var(--radius-pill); font-size: 0.95rem; font-weight: 700; cursor: pointer; letter-spacing: 0.04em; transition: all 0.22s; text-decoration: none; display: inline-block; }
+  .btn-primary:hover { background: var(--leaf-gold); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(95,168,112,0.4); }
+  .btn-outline { background: transparent; color: var(--white); border: 1.5px solid rgba(255,255,255,0.35); padding: 0.9rem 2.2rem; border-radius: var(--radius-pill); font-size: 0.95rem; font-weight: 400; cursor: pointer; letter-spacing: 0.04em; transition: all 0.22s; text-decoration: none; display: inline-block; }
+  .btn-outline:hover { border-color: var(--green-pale); color: var(--green-pale); }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .scroll-hint { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,0.4); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; display: flex; flex-direction: column; align-items: center; gap: 8px; animation: fadeUp 1s 0.8s ease both; }
+  .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, rgba(255,255,255,0.3), transparent); animation: scrollLine 2s ease-in-out infinite; }
+  @keyframes scrollLine { 0%,100%{opacity:0.3} 50%{opacity:0.8} }
+  section { padding: 6rem 2rem; }
+  .section-tag { display: inline-block; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--green-mid); font-weight: 700; margin-bottom: 0.75rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700; color: var(--green-deep); line-height: 1.2; margin-bottom: 1rem; }
+  .section-title .accent { color: var(--green-mid); font-style: italic; }
+  .section-desc { font-size: 1rem; color: var(--text-mid); line-height: 1.8; max-width: 560px; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  #how { background: var(--green-whisper); }
+  .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; margin-top: 3rem; }
+  .step-card { background: var(--white); border-radius: var(--radius); padding: 2rem 1.5rem; text-align: center; box-shadow: var(--shadow-sm); border: 1px solid rgba(168,213,181,0.3); transition: transform 0.22s, box-shadow 0.22s; position: relative; overflow: hidden; }
+  .step-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--green-light), var(--leaf-gold)); }
+  .step-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .step-num { width: 52px; height: 52px; border-radius: 50%; background: var(--green-mist); color: var(--green-deep); font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.2rem; }
+  .step-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--green-deep); margin-bottom: 0.6rem; }
+  .step-card p { font-size: 0.9rem; color: var(--text-mid); line-height: 1.7; }
+  #submit { background: var(--cream); }
+  .form-card { background: var(--white); border-radius: 24px; box-shadow: var(--shadow-lg); overflow: hidden; max-width: 860px; margin: 3rem auto 0; border: 1px solid var(--green-mist); }
+  .form-header { background: linear-gradient(135deg, var(--green-deep), var(--green-dark)); padding: 2.5rem 3rem; }
+  .form-header h2 { font-family: 'Playfair Display', serif; color: var(--white); font-size: 1.6rem; margin-bottom: 0.4rem; }
+  .form-header p { color: rgba(255,255,255,0.65); font-size: 0.9rem; }
+  .form-body { padding: 2.5rem 3rem; }
+  form.form-body { display:block; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-bottom: 1.2rem; }
+  .form-row.thirds { grid-template-columns: 1fr 1fr 1fr; }
+  .form-row.full { grid-template-columns: 1fr; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label { font-size: 0.8rem; font-weight: 700; color: var(--green-deep); letter-spacing: 0.06em; text-transform: uppercase; }
+  .form-group input, .form-group select, .form-group textarea { border: 1.5px solid var(--green-mist); border-radius: var(--radius-sm); padding: 0.75rem 1rem; font-family: 'Lato', sans-serif; font-size: 0.95rem; color: var(--text-dark); background: var(--cream); transition: border-color 0.2s, box-shadow 0.2s; outline: none; -webkit-appearance: none; appearance: none; }
+  .form-group select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%233d7a52' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; cursor: pointer; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--green-mid); box-shadow: 0 0 0 3px rgba(61,122,82,0.12); }
+  .form-group textarea { resize: vertical; min-height: 160px; line-height: 1.7; }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: #aab8ae; }
+  .photo-upload { border: 2px dashed var(--green-pale); border-radius: var(--radius); padding: 2rem; text-align: center; cursor: pointer; background: var(--green-whisper); transition: all 0.2s; position: relative; }
+  .photo-upload:hover { border-color: var(--green-mid); background: var(--green-mist); }
+  .photo-upload input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+  .photo-icon { font-size: 2rem; margin-bottom: 0.5rem; display: block; }
+  .photo-upload p { font-size: 0.88rem; color: var(--text-mid); }
+  .photo-upload span { font-size: 0.78rem; color: var(--text-light); }
+  .photo-preview { display: none; margin-top: 1rem; }
+  .photo-preview img { max-height: 180px; border-radius: var(--radius-sm); object-fit: cover; border: 2px solid var(--green-mist); }
+  .char-count { font-size: 0.75rem; color: var(--text-light); text-align: right; }
+  .form-divider { height: 1px; background: var(--green-mist); margin: 1.5rem 0; }
+  .form-section-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green-mid); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.6rem; }
+  .form-section-label::after { content: ''; flex: 1; height: 1px; background: var(--green-mist); }
+  .submit-btn { width: 100%; background: linear-gradient(135deg, var(--green-dark), var(--green-mid)); color: var(--white); border: none; padding: 1.1rem; border-radius: var(--radius-pill); font-size: 1rem; font-weight: 700; cursor: pointer; letter-spacing: 0.04em; transition: all 0.22s; margin-top: 0.5rem; }
+  .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(45,90,61,0.4); }
+  .form-note { font-size: 0.8rem; color: var(--text-light); text-align: center; margin-top: 1rem; }
+  #stories { background: var(--green-whisper); }
+  .stories-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 2.5rem; flex-wrap: wrap; gap: 1rem; }
+  .stories-empty { background: var(--white); border-radius: var(--radius); border: 1px solid rgba(168,213,181,0.25); box-shadow: var(--shadow-sm); padding: 2rem; color: var(--text-mid); }
+  #publications { background: var(--cream); }
+  .pub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+  .pub-coming { background: var(--green-mist); border: 2px dashed var(--green-pale); border-radius: var(--radius); padding: 2rem; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 280px; }
+  .pub-coming-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .pub-coming h3 { font-family: 'Playfair Display', serif; color: var(--green-deep); margin-bottom: 0.5rem; }
+  .pub-coming p { font-size: 0.85rem; color: var(--text-mid); }
+  #impact { background: var(--green-whisper); }
+  .impact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .impact-card { background: var(--white); border-radius: var(--radius); padding: 2rem; text-align: center; border: 1px solid var(--green-mist); box-shadow: var(--shadow-sm); }
+  .impact-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--green-mid); line-height: 1.2; margin-bottom: 0.4rem; }
+  .impact-label { font-size: 0.85rem; color: var(--text-mid); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+  .impact-note { display:block; font-size:0.78rem; color: var(--text-light); margin-top:0.4rem; }
+  #admin { display:none !important; }
+  .footer-admin-link { display:none !important; }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  footer { background: var(--green-deep); color: rgba(255,255,255,0.6); padding: 4rem 2rem 2rem; text-align: center; }
+  .footer-logo { margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: center; gap: 12px; }
+  .footer-links { display: flex; gap: 2rem; justify-content: center; margin-bottom: 2rem; flex-wrap: wrap; }
+  .footer-links a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--green-pale); }
+  .footer-divider { height: 1px; background: rgba(255,255,255,0.08); margin: 1.5rem 0; }
+  .footer-copy { font-size: 0.78rem; }
+  @media (max-width: 768px) {
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+    .form-row, .form-row.thirds { grid-template-columns: 1fr; }
+    .form-body, .form-header { padding: 1.5rem; }
+    .stories-header { flex-direction: column; align-items: flex-start; }
+    section { padding: 4rem 1.2rem; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="24" cy="24" r="18" fill="#1a6b8a" opacity="0.9"/>
+        <ellipse cx="18" cy="20" rx="7" ry="5" fill="#2d8c5a" transform="rotate(-15,18,20)"/>
+        <ellipse cx="28" cy="17" rx="4" ry="3" fill="#2d8c5a" transform="rotate(10,28,17)"/>
+        <ellipse cx="26" cy="27" rx="5" ry="3.5" fill="#2d8c5a" transform="rotate(-10,26,27)"/>
+        <path d="M8 24 Q24 20 40 24" stroke="rgba(255,255,255,0.15)" stroke-width="0.5" fill="none"/>
+        <path d="M9 30 Q24 26 39 30" stroke="rgba(255,255,255,0.15)" stroke-width="0.5" fill="none"/>
+        <path d="M32 8 C40 10 44 18 38 26 C34 32 26 30 24 28 C22 26 28 16 32 8Z" fill="#4caf50" opacity="0.92"/>
+        <path d="M24 28 C26 22 30 14 32 8" stroke="#2e7d32" stroke-width="1" fill="none" stroke-linecap="round"/>
+        <path d="M29 14 C27 18 25 22 24 27" stroke="#81c784" stroke-width="0.6" fill="none"/>
+        <path d="M33 17 C31 20 28 23 24 27" stroke="#81c784" stroke-width="0.5" fill="none"/>
+        <ellipse cx="17" cy="16" rx="5" ry="3" fill="rgba(255,255,255,0.08)" transform="rotate(-20,17,16)"/>
+      </svg>
+    </div>
+    <div class="nav-brand">
+      <div class="title">Our Green Story</div>
+      <div class="sub">A Future Together</div>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#how">How It Works</a>
+    <a href="#stories">Stories</a>
+    <a href="#publications">Publications</a>
+    <a href="#impact">Impact</a>
+    <a href="#submit" class="nav-cta">Share Your Story</a>
+  </div>
+</nav>
+<section class="hero" id="home">
+  <div class="hero-leaves">
+    <svg class="leaf-bg" style="--r:0deg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M100 10 C160 20 190 80 160 140 C130 200 40 190 20 140 C0 90 40 0 100 10Z" fill="white"/></svg>
+    <svg class="leaf-bg" style="--r:40deg;top:20%;right:6%;width:160px" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M100 10 C160 20 190 80 160 140 C130 200 40 190 20 140 C0 90 40 0 100 10Z" fill="white"/></svg>
+    <svg class="leaf-bg" style="--r:-20deg;bottom:15%;left:12%;width:240px" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M100 10 C160 20 190 80 160 140 C130 200 40 190 20 140 C0 90 40 0 100 10Z" fill="white"/></svg>
+    <svg class="leaf-bg" style="--r:60deg;bottom:25%;right:10%;width:180px" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M100 10 C160 20 190 80 160 140 C130 200 40 190 20 140 C0 90 40 0 100 10Z" fill="white"/></svg>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">A Global Community of Change</div>
+    <h1 class="hero-title">Our <span class="italic">Green</span> Story</h1>
+    <div class="hero-subtitle">A Future Together</div>
+    <p class="hero-desc">Every leaf turned, every seed planted, every choice made for our planet—your story matters. Share your green journey and inspire others around the world.</p>
+    <div class="hero-actions">
+      <a href="#submit" class="btn-primary">Share Your Story</a>
+      <a href="#stories" class="btn-outline">Read Stories</a>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>Scroll</span><div class="scroll-line"></div></div>
+</section>
+<section id="how">
+  <div class="container">
+    <div style="text-align:center; max-width:600px; margin:0 auto 1rem;">
+      <span class="section-tag">How It Works</span>
+      <h2 class="section-title">Share Your <span class="accent">Green Journey</span></h2>
+      <p class="section-desc" style="margin:0 auto;">A simple, beautiful way to contribute your environmental story to our growing global tapestry.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card reveal"><div class="step-num">1</div><h3>Tell Us Who You Are</h3><p>Share your name and where you're from — your location is part of your story's identity.</p></div>
+      <div class="step-card reveal"><div class="step-num">2</div><h3>Write Your Story</h3><p>Describe your green experience — a moment, a habit, or a transformation. All stories are welcome.</p></div>
+      <div class="step-card reveal"><div class="step-num">3</div><h3>Add a Photo</h3><p>Optionally, share a photo that captures the essence of your green story.</p></div>
+      <div class="step-card reveal"><div class="step-num">4</div><h3>Review & Publish</h3><p>Stories can be reviewed and published later. Nothing is auto-added to the public website.</p></div>
+    </div>
+  </div>
+</section>
+<section id="submit">
+  <div class="container">
+    <div style="max-width:600px; margin-bottom:2rem;">
+      <span class="section-tag">Share With the World</span>
+      <h2 class="section-title">Your <span class="accent">Green Story</span></h2>
+      <p class="section-desc">Fill in the form below to submit your green story. Submissions are sent for review before any future publication.</p>
+    </div>
+    <div class="form-card reveal">
+      <div class="form-header">
+        <h2>Submit Your Story</h2>
+        <p>Fields marked with * are required</p>
+      </div>
+      <form class="form-body" id="storyForm" action="https://formspree.io/f/xjglvdvr" method="POST" enctype="multipart/form-data">
+        <div class="form-section-label">Personal Information</div>
+        <div class="form-row thirds">
+          <div class="form-group">
+            <label for="title">Title *</label>
+            <select id="title" name="title" required>
+              <option value="">Select title</option>
+              <option>Mr.</option><option>Mrs.</option><option>Ms.</option><option>Dr.</option><option>Prof.</option><option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="firstName">First Name *</label>
+            <input type="text" placeholder="Your first name" id="firstName" name="firstName" required>
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last Name *</label>
+            <input type="text" placeholder="Your last name" id="lastName" name="lastName" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" placeholder="your@email.com" id="email" name="email">
+          </div>
+          <div class="form-group">
+            <label for="storyTitle">Story Title *</label>
+            <input type="text" placeholder="Give your story a title" id="storyTitle" name="storyTitle" required>
+          </div>
+        </div>
+        <div class="form-divider"></div>
+        <div class="form-section-label">Location</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="countrySelect">Country *</label>
+            <select id="countrySelect" name="country" required onchange="updateStates()"><option value="">Select country</option></select>
+          </div>
+          <div class="form-group">
+            <label for="stateSelect">State / Province</label>
+            <select id="stateSelect" name="state"><option value="">Select country first</option></select>
+          </div>
+        </div>
+        <div class="form-row full">
+          <div class="form-group">
+            <label for="locality">Locality / Area</label>
+            <input type="text" placeholder="Your city, town or neighbourhood" id="locality" name="locality">
+          </div>
+        </div>
+        <div class="form-divider"></div>
+        <div class="form-section-label">Your Green Story</div>
+        <div class="form-row full">
+          <div class="form-group">
+            <label for="storyText">Your Story *</label>
+            <textarea id="storyText" name="storyText" placeholder="Tell us about your green experience, journey, or moment of change... What inspired you? What did you do? What impact did it have?" oninput="updateCharCount()" required></textarea>
+            <div class="char-count"><span id="charCount">0</span> characters</div>
+          </div>
+        </div>
+        <div class="form-row full">
+          <div class="form-group">
+            <label for="photoInput">Photo (Optional)</label>
+            <div class="photo-upload" id="photoUpload">
+              <input type="file" accept="image/*" id="photoInput" name="photo" onchange="handlePhoto(event)">
+              <span class="photo-icon">🌿</span>
+              <p>Click or drag to upload a photo</p>
+              <span>JPG, PNG or WEBP — max 5MB</span>
+            </div>
+            <div class="photo-preview" id="photoPreview"><img id="photoPreviewImg" src="" alt="Preview"></div>
+          </div>
+        </div>
+        <input type="hidden" name="_subject" value="New Green Story Submission">
+        <input type="hidden" name="source" value="Our Green Story website">
+        <button class="submit-btn" type="submit">Submit My Green Story</button>
+        <p class="form-note">By submitting, you agree that your story may be reviewed before publication. Your email will not be shared publicly.</p>
+      </form>
+    </div>
+  </div>
+</section>
+<section id="stories">
+  <div class="container">
+    <div class="stories-header">
+      <div>
+        <span class="section-tag">Community Stories</span>
+        <h2 class="section-title">Green Voices <span class="accent">from Around the World</span></h2>
+      </div>
+    </div>
+    <div class="stories-empty reveal" id="storiesGrid">
+      Public stories will appear here after real submissions are reviewed and published.
+    </div>
+  </div>
+</section>
+<section id="publications">
+  <div class="container">
+    <span class="section-tag">Monthly Compilation</span>
+    <h2 class="section-title">The <span class="accent">Green Journal</span></h2>
+    <p class="section-desc">Issues can be added later once approved stories are available. No sample stories or demo issues are shown on the public website now.</p>
+    <div class="pub-grid reveal">
+      <div class="pub-coming reveal">
+        <div class="pub-coming-icon">🌱</div>
+        <h3>Upcoming Issues</h3>
+        <p>Future compilations can be published after enough real stories are reviewed and approved.</p>
+        <br>
+        <a href="#submit" class="btn-primary" style="font-size:0.85rem;padding:0.7rem 1.5rem;">Submit a Story</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="impact">
+  <div class="container" style="text-align:center">
+    <span class="section-tag">Our Reach</span>
+    <h2 class="section-title">Growing <span class="accent">Together</span></h2>
+    <p class="section-desc" style="margin:0 auto 2rem;">These indicators should update automatically in the future as public activity is recorded.</p>
+    <div class="impact-grid">
+      <div class="impact-card reveal"><div class="impact-num" id="cnt1">Live</div><div class="impact-label">Stories Shared</div><span class="impact-note">Auto-updates from future activity</span></div>
+      <div class="impact-card reveal"><div class="impact-num" id="cnt2">Live</div><div class="impact-label">Countries Represented</div><span class="impact-note">Auto-updates from future activity</span></div>
+      <div class="impact-card reveal"><div class="impact-num" id="cnt3">Live</div><div class="impact-label">Monthly Readers</div><span class="impact-note">Auto-updates from future activity</span></div>
+      <div class="impact-card reveal"><div class="impact-num" id="cnt4">Live</div><div class="impact-label">Issues Published</div><span class="impact-note">Auto-updates from future activity</span></div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="footer-logo">
+    <svg width="40" height="40" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="24" cy="24" r="18" fill="#1a6b8a" opacity="0.9"/>
+      <ellipse cx="18" cy="20" rx="7" ry="5" fill="#2d8c5a" transform="rotate(-15,18,20)"/>
+      <ellipse cx="28" cy="17" rx="4" ry="3" fill="#2d8c5a" transform="rotate(10,28,17)"/>
+      <ellipse cx="26" cy="27" rx="5" ry="3.5" fill="#2d8c5a" transform="rotate(-10,26,27)"/>
+      <path d="M32 8 C40 10 44 18 38 26 C34 32 26 30 24 28 C22 26 28 16 32 8Z" fill="#4caf50" opacity="0.92"/>
+      <path d="M24 28 C26 22 30 14 32 8" stroke="#2e7d32" stroke-width="1" fill="none" stroke-linecap="round"/>
+    </svg>
+    <div style="color:white;text-align:left">
+      <div style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:700">Our Green Story</div>
+      <div style="font-family:'Dancing Script',cursive;font-size:0.75rem;color:var(--green-pale)">A Future Together</div>
+    </div>
+  </div>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#stories">Stories</a>
+    <a href="#publications">Publications</a>
+    <a href="#submit">Submit</a>
+    <a href="#impact">Impact</a>
+  </div>
+  <div class="footer-divider"></div>
+  <p class="footer-copy">© 2026 Our Green Story — A Future Together. Built with love for our planet.</p>
+</footer>
+<div class="toast" id="toast" style="position:fixed;bottom:2rem;right:2rem;z-index:3000;background:var(--green-deep);color:var(--white);padding:1rem 1.5rem;border-radius:var(--radius);font-size:0.9rem;box-shadow:var(--shadow-lg);transform:translateY(100px);opacity:0;transition:all 0.3s ease;max-width:320px;display:flex;align-items:center;gap:0.75rem;">
+  <span class="toast-icon">🌿</span>
+  <span id="toastMsg">Story submitted!</span>
+</div>
+<script>
+const countryStateData = {"Afghanistan":["Kabul","Kandahar","Herat","Balkh","Nangarhar"],"Albania":["Tirana","Durrës","Shkodër","Vlorë","Elbasan"],"Algeria":["Algiers","Oran","Constantine","Annaba","Blida"],"Argentina":["Buenos Aires","Córdoba","Rosario","Mendoza","Tucumán"],"Australia":["New South Wales","Victoria","Queensland","Western Australia","South Australia","Tasmania","ACT","Northern Territory"],"Austria":["Vienna","Styria","Upper Austria","Lower Austria","Salzburg","Tyrol","Carinthia","Vorarlberg","Burgenland"],"Bangladesh":["Dhaka","Chittagong","Rajshahi","Khulna","Barishal","Sylhet","Rangpur","Mymensingh"],"Belgium":["Brussels","Antwerp","Ghent","Charleroi","Liège","Bruges"],"Brazil":["São Paulo","Rio de Janeiro","Minas Gerais","Bahia","Rio Grande do Sul","Paraná","Pernambuco","Ceará","Pará","Amazonas"],"Canada":["Ontario","Quebec","British Columbia","Alberta","Manitoba","Saskatchewan","Nova Scotia","New Brunswick","PEI","Newfoundland","NWT","Yukon","Nunavut"],"Chile":["Santiago","Valparaíso","Biobío","Araucanía","Los Lagos","Antofagasta"],"China":["Beijing","Shanghai","Guangdong","Sichuan","Zhejiang","Jiangsu","Shandong","Henan","Hubei","Yunnan"],"Colombia":["Bogotá","Antioquia","Valle del Cauca","Cundinamarca","Atlántico","Santander"],"Croatia":["Zagreb","Split-Dalmatia","Primorje-Gorski Kotar","Osijek-Baranja","Istria"],"Czech Republic":["Prague","Brno","Ostrava","Plzeň","Liberec"],"Denmark":["Capital Region","Central Denmark","North Denmark","Region Zealand","South Denmark"],"Egypt":["Cairo","Alexandria","Giza","Shubra El Kheima","Port Said","Suez"],"Ethiopia":["Addis Ababa","Oromia","Amhara","SNNPR","Tigray","Sidama"],"Finland":["Uusimaa","Pirkanmaa","Varsinais-Suomi","Keski-Suomi","Pohjois-Pohjanmaa"],"France":["Île-de-France","Provence-Alpes-Côte d'Azur","Occitanie","Auvergne-Rhône-Alpes","Nouvelle-Aquitaine","Hauts-de-France","Normandy","Brittany","Pays de la Loire","Grand Est","Bourgogne-Franche-Comté","Centre-Val de Loire","Corsica"],"Germany":["Bavaria","Berlin","Baden-Württemberg","North Rhine-Westphalia","Hamburg","Hesse","Lower Saxony","Saxony","Brandenburg","Rhineland-Palatinate","Saxony-Anhalt","Thuringia","Schleswig-Holstein","Mecklenburg-Vorpommern","Saarland","Bremen"],"Ghana":["Greater Accra","Ashanti","Western","Eastern","Central","Northern","Volta"],"Greece":["Attica","Central Macedonia","Crete","West Greece","Thessaly","East Macedonia"],"Hungary":["Budapest","Pest","Győr-Moson-Sopron","Borsod-Abaúj-Zemplén","Hajdú-Bihar"],"India":["Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh","Goa","Gujarat","Haryana","Himachal Pradesh","Jharkhand","Karnataka","Kerala","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal","Delhi","Jammu & Kashmir","Ladakh","Puducherry"],"Indonesia":["Jakarta","West Java","East Java","Central Java","North Sumatra","Banten","South Sulawesi","East Kalimantan","Bali","Yogyakarta"],"Iran":["Tehran","Isfahan","Fars","Khorasan Razavi","Mazandaran","East Azerbaijan","Khuzestan","Gilan"],"Iraq":["Baghdad","Basra","Mosul","Erbil","Kirkuk","Najaf","Karbala"],"Ireland":["Dublin","Cork","Galway","Limerick","Waterford","Kilkenny","Clare","Kerry"],"Israel":["Jerusalem","Tel Aviv","Haifa","Southern","Northern","Central"],"Italy":["Lombardy","Latium","Campania","Sicily","Veneto","Piedmont","Emilia-Romagna","Puglia","Tuscany","Calabria","Sardinia","Liguria","Marche","Abruzzo","Friuli Venezia Giulia","Trentino-Alto Adige","Umbria","Basilicata","Molise","Aosta Valley"],"Japan":["Tokyo","Osaka","Kanagawa","Aichi","Saitama","Chiba","Hyogo","Hokkaido","Fukuoka","Shizuoka","Kyoto","Nara"],"Kenya":["Nairobi","Mombasa","Kisumu","Nakuru","Eldoret","Thika"],"Malaysia":["Kuala Lumpur","Selangor","Johor","Penang","Perak","Sabah","Sarawak","Negeri Sembilan","Pahang","Kelantan","Terengganu","Kedah","Perlis","Melaka"],"Mexico":["Mexico City","Jalisco","Nuevo León","Puebla","Guanajuato","Veracruz","Chihuahua","Tamaulipas","Baja California","Sonora","Coahuila","Michoacán","Oaxaca","Chiapas","Guerrero","Hidalgo","Morelos","Tabasco","Yucatán","Sinaloa","San Luis Potosí","Durango","Quintana Roo","Zacatecas","Aguascalientes","Querétaro","Tlaxcala","Nayarit","Campeche","Colima","Baja California Sur"],"Morocco":["Casablanca-Settat","Rabat-Salé-Kénitra","Marrakesh-Safi","Fès-Meknès","Tanger-Tétouan-Al Hoceïma"],"Netherlands":["North Holland","South Holland","North Brabant","Gelderland","Utrecht","Overijssel","Groningen","Friesland","Drenthe","Flevoland","Zeeland","Limburg"],"New Zealand":["Auckland","Wellington","Canterbury","Waikato","Otago","Bay of Plenty","Hawke's Bay","Manawatu-Whanganui"],"Nigeria":["Lagos","Kano","Ibadan","Benin City","Port Harcourt","Kaduna","Abuja","Enugu","Onitsha"],"Norway":["Oslo","Viken","Rogaland","Vestland","Innlandet","Agder","Trøndelag","Troms og Finnmark"],"Pakistan":["Punjab","Sindh","Khyber Pakhtunkhwa","Balochistan","Islamabad Capital Territory","Azad Kashmir","Gilgit-Baltistan"],"Peru":["Lima","Arequipa","La Libertad","Piura","Cajamarca","Junín","Cusco","Áncash"],"Philippines":["Metro Manila","Cebu","Davao","Laguna","Rizal","Cavite","Pampanga","Bulacan","Negros Occidental"],"Poland":["Masovian","Silesian","Łódź","Lower Silesian","Greater Poland","Małopolska","Pomeranian","Kuyavian-Pomeranian"],"Portugal":["Lisbon","Porto","Braga","Setúbal","Aveiro","Coimbra","Madeira","Azores"],"Romania":["Bucharest","Ilfov","Prahova","Cluj","Constanța","Iași","Dolj","Brașov"],"Russia":["Moscow","Saint Petersburg","Novosibirsk","Yekaterinburg","Nizhny Novgorod","Chelyabinsk","Kazan","Samara","Omsk","Rostov"],"Saudi Arabia":["Riyadh","Mecca","Medina","Eastern Province","Asir","Qassim","Ha'il","Jizan","Tabuk","Najran"],"South Africa":["Gauteng","Western Cape","KwaZulu-Natal","Eastern Cape","Limpopo","Mpumalanga","North West","Free State","Northern Cape"],"South Korea":["Seoul","Busan","Incheon","Daegu","Daejeon","Gwangju","Suwon","Ulsan","Gyeonggi","North Gyeongsang","South Gyeongsang"],"Spain":["Catalonia","Madrid","Andalusia","Valencian Community","Galicia","Castile and León","Basque Country","Canary Islands","Castile-La Mancha","Murcia","Aragon","Extremadura","Asturias","Balearic Islands","Navarre","Cantabria","La Rioja","Ceuta","Melilla"],"Sri Lanka":["Western","Central","Southern","Northern","Eastern","North Western","North Central","Uva","Sabaragamuwa"],"Sweden":["Stockholm","Västra Götaland","Skåne","Östergötland","Uppsala","Jönköping","Halland","Örebro"],"Switzerland":["Zurich","Bern","Vaud","Geneva","Basel-Stadt","Luzern","St. Gallen","Aargau","Valais"],"Thailand":["Bangkok","Chiang Mai","Phuket","Chonburi","Nonthaburi","Nakhon Ratchasima","Khon Kaen","Udon Thani"],"Turkey":["Istanbul","Ankara","Izmir","Bursa","Adana","Gaziantep","Konya","Antalya","Kayseri","Mersin"],"Uganda":["Kampala","Gulu","Lira","Mbarara","Jinja","Entebbe","Mbale"],"Ukraine":["Kyiv","Kharkiv","Odessa","Dnipro","Donetsk","Zaporizhzhia","Lviv","Kryvyi Rih","Mykolaiv","Mariupol"],"United Arab Emirates":["Abu Dhabi","Dubai","Sharjah","Ajman","Ras Al Khaimah","Fujairah","Umm Al Quwain"],"United Kingdom":["England","Scotland","Wales","Northern Ireland"],"United States":["Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut","Delaware","Florida","Georgia","Hawaii","Idaho","Illinois","Indiana","Iowa","Kansas","Kentucky","Louisiana","Maine","Maryland","Massachusetts","Michigan","Minnesota","Mississippi","Missouri","Montana","Nebraska","Nevada","New Hampshire","New Jersey","New Mexico","New York","North Carolina","North Dakota","Ohio","Oklahoma","Oregon","Pennsylvania","Rhode Island","South Carolina","South Dakota","Tennessee","Texas","Utah","Vermont","Virginia","Washington","West Virginia","Wisconsin","Wyoming","Washington D.C."],"Venezuela":["Caracas","Maracaibo","Valencia","Barquisimeto","Maracay","Mérida"],"Vietnam":["Ho Chi Minh City","Hanoi","Da Nang","Hai Phong","Can Tho","Bien Hoa","Nha Trang","Hue"],"Zimbabwe":["Harare","Bulawayo","Chitungwiza","Mutare","Gweru","Kwekwe"]};
+const countrySelect = document.getElementById('countrySelect');
+Object.keys(countryStateData).sort().forEach(c => { const opt = document.createElement('option'); opt.value = c; opt.textContent = c; countrySelect.appendChild(opt); });
+function updateStates() { const country = document.getElementById('countrySelect').value; const stateSelect = document.getElementById('stateSelect'); stateSelect.innerHTML = ''; if (!country || !countryStateData[country]) { stateSelect.innerHTML = '<option value="">No states listed</option>'; return; } const defOpt = document.createElement('option'); defOpt.value = ''; defOpt.textContent = 'Select state'; stateSelect.appendChild(defOpt); countryStateData[country].forEach(s => { const opt = document.createElement('option'); opt.value = s; opt.textContent = s; stateSelect.appendChild(opt); }); }
+function updateCharCount() { const txt = document.getElementById('storyText').value; document.getElementById('charCount').textContent = txt.length; }
+function handlePhoto(e) { const file = e.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = (ev) => { document.getElementById('photoPreviewImg').src = ev.target.result; document.getElementById('photoPreview').style.display = 'block'; }; reader.readAsDataURL(file); }
+function showToast(msg, icon='🌿') { const toast = document.getElementById('toast'); document.getElementById('toastMsg').textContent = msg; toast.querySelector('.toast-icon').textContent = icon; toast.style.transform = 'translateY(0)'; toast.style.opacity = '1'; setTimeout(() => { toast.style.transform = 'translateY(100px)'; toast.style.opacity = '0'; }, 4000); }
+document.getElementById('storyForm').addEventListener('submit', function(e){ const story = document.getElementById('storyText').value.trim(); if (story.length < 80) { e.preventDefault(); showToast('Please write a bit more — at least 80 characters.', '✍️'); return; } showToast('Submitting your story for review.', '🌿'); });
+const observer = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } }); }, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+document.querySelectorAll('a[href^="#"]').forEach(a => { a.addEventListener('click', e => { const href = a.getAttribute('href'); if (!href || href === '#') return; const target = document.querySelector(href); if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); } }); });
+</script>
+</body>
+</html>
